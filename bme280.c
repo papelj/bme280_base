@@ -98,7 +98,7 @@ int main(int argc, char *argv[])
     bme280_raw_data raw;
     getRawData(fd, &raw);
     printf("Raw data:\n");
-
+/*
     printf("\tpmsb:%i\n", raw.pmsb);
     printf("\tplsb:%i\n", raw.plsb);
     printf("\tpxsb:%i\n", raw.pxsb);
@@ -109,7 +109,7 @@ int main(int argc, char *argv[])
 
     printf("\thmsb:%i\n", raw.hmsb);
     printf("\thlsb:%i\n", raw.hlsb);
-
+*/
     printf("\ttemperature: %i\n", raw.temperature);
     printf("\tpressure   : %i\n", raw.pressure);
     printf("\thumidity   : %i\n", raw.humidity);
