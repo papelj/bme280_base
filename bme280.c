@@ -97,26 +97,9 @@ int main(int argc, char *argv[])
 
     bme280_raw_data raw;
     getRawData(fd, &raw);
-    printf("Raw data:\n");
-/*
-    printf("\tpmsb:%i\n", raw.pmsb);
-    printf("\tplsb:%i\n", raw.plsb);
-    printf("\tpxsb:%i\n", raw.pxsb);
-
-    printf("\ttmsb:%i\n", raw.tmsb);
-    printf("\ttlsb:%i\n", raw.tlsb);
-    printf("\ttxsb:%i\n", raw.txsb);
-
-    printf("\thmsb:%i\n", raw.hmsb);
-    printf("\thlsb:%i\n", raw.hlsb);
-*/
-    printf("\ttemperature: %i\n", raw.temperature);
-    printf("\tpressure   : %i\n", raw.pressure);
-    printf("\thumidity   : %i\n", raw.humidity);
 
     // compensate values read
     int32_t t_fine = get_t_fine(&cal, raw.temperature);
-    printf("T fine: %i\n", t_fine);
     float t = compensateTemperature(t_fine);                         // temperature in °C
     float p = compensatePressure(raw.pressure, &cal, t_fine) / 100;  // pressure in hPa
     float rh = compensateHumidity(raw.humidity, &cal, t_fine);       // relative humidity in %
