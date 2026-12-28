@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BME280 Absolute Humidity Graph</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>BME280 AH Graph</h1>
+      <p>Enter temperature and relative humidity to calculate and plot absolute humidity.</p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <form id="sample-form">
+          <div class="field">
+            <label for="temperature">Temperature (°C)</label>
+            <input id="temperature" type="number" step="0.1" value="22.0" required />
+          </div>
+          <div class="field">
+            <label for="humidity">Relative Humidity (%)</label>
+            <input id="humidity" type="number" step="0.1" value="50.0" required min="0" max="100" />
+          </div>
+          <button type="submit">Add sample</button>
+          <button type="button" id="random-sample">Add random sample</button>
+        </form>
+
+        <div class="summary">
+          <div>Last absolute humidity:</div>
+          <div id="last-ah" class="value">-- g/m³</div>
+        </div>
+      </section>
+
+      <section class="chart-panel">
+        <canvas id="ah-chart" aria-label="Absolute humidity graph" role="img"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f4f6fb;
+  color: #1a1f2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
+}
+
+p {
+  margin: 0;
+  color: #525f7a;
+}
+
+main {
+  display: grid;
+  gap: 24px;
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #dfe3eb;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c8cfdb;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: #2563eb;
+  color: white;
+}
+
+button#random-sample {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.chart-panel {
+  background: #ffffff;
+  border: 1px solid #dfe3eb;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+canvas {
+  width: 100% !important;
+  height: 420px !important;
+}
